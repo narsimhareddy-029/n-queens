@@ -1,0 +1,132 @@
+.chessboard-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+}
+
+.chessboard-grid {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  border: 4px solid var(--board-border-color);
+  background: var(--board-border-color);
+  transition: border-color 0.3s ease;
+}
+
+.board-tile {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+/* Base Light and Dark Square Styling */
+.light-tile {
+  background-color: var(--light-square-color);
+  color: var(--dark-square-color);
+}
+
+.dark-tile {
+  background-color: var(--dark-square-color);
+  color: var(--light-square-color);
+}
+
+/* Coordinate Label overlay (hidden by default, shown subtly) */
+.tile-coordinate {
+  position: absolute;
+  bottom: 2px;
+  right: 4px;
+  font-size: 8px;
+  opacity: 0.15;
+  font-weight: 600;
+  pointer-events: none;
+  font-family: 'Courier New', Courier, monospace;
+  transition: opacity 0.2s ease;
+}
+
+.board-tile:hover .tile-coordinate {
+  opacity: 0.8;
+}
+
+/* Queen Styling */
+.queen-symbol {
+  font-weight: bold;
+  cursor: default;
+  color: var(--queen-color);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  display: inline-block;
+  z-index: 2;
+}
+
+/* Checking pulse effect */
+.cell-checking {
+  box-shadow: inset 0 0 15px rgba(234, 179, 8, 0.8);
+  background-color: rgba(234, 179, 8, 0.2) !important;
+  animation: pulse-check 1.5s infinite ease-in-out;
+  z-index: 1;
+}
+
+/* Conflict overlay and shake effect */
+.cell-conflict {
+  box-shadow: inset 0 0 20px rgba(239, 68, 68, 0.9);
+  background-color: rgba(239, 68, 68, 0.35) !important;
+  z-index: 3;
+}
+
+.cell-conflict .queen-symbol {
+  color: #ef4444 !important;
+  text-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+}
+
+/* Keyframes */
+@keyframes pulse-check {
+  0%, 100% {
+    box-shadow: inset 0 0 8px rgba(234, 179, 8, 0.5);
+  }
+  50% {
+    box-shadow: inset 0 0 20px rgba(234, 179, 8, 1);
+  }
+}
+
+.pop-in-animation {
+  animation: pop-in 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.shake-animation {
+  animation: shake 0.4s ease-in-out infinite;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px) rotate(-2deg); }
+  75% { transform: translateX(3px) rotate(2deg); }
+}
+
+/* Highlight hover tiles */
+.board-tile:hover {
+  filter: brightness(1.05);
+}
+.board-tile:active {
+  transform: scale(0.95);
+}

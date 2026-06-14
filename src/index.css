@@ -1,0 +1,152 @@
+/* 
+ * N-Queens Visualizer - Main CSS Layout & Design System
+ * Sets up custom properties for light/dark mode themes, fonts, 
+ * glassmorphism cards, and general global styles.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Color Variables - Light Mode */
+  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-bg-secondary: rgba(241, 245, 249, 0.9);
+  --card-border: rgba(255, 255, 255, 0.4);
+  --border-color: #cbd5e1;
+  
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  
+  --primary-color: #2563eb;
+  --primary-color-hover: #1d4ed8;
+  --accent-color: #7c3aed;
+  --accent-color-hover: #6d28d9;
+  
+  --warning-color: #eab308;
+  --warning-color-hover: #ca8a04;
+  --success-color: #10b981;
+  --success-color-hover: #059669;
+  --danger-color: #ef4444;
+  --danger-color-hover: #dc2626;
+  --secondary-color: #f1f5f9;
+  --secondary-color-hover: #e2e8f0;
+  
+  --slider-bg: #cbd5e1;
+  
+  /* Chessboard styling - Light Mode (Classic Warm Wood) */
+  --light-square-color: #f0d9b5;
+  --dark-square-color: #b58863;
+  --board-border-color: #8c603b;
+  --queen-color: #2c1d11;
+  
+  /* Console styling */
+  --console-bg: #0f172a;
+  --console-text-default: #e2e8f0;
+
+  --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.06);
+  --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+[data-theme="dark"] {
+  /* Color Variables - Dark Mode */
+  --bg-gradient: linear-gradient(135deg, #090d16 0%, #0f172a 50%, #1e1b4b 100%);
+  --card-bg: rgba(15, 23, 42, 0.65);
+  --card-bg-secondary: rgba(30, 41, 59, 0.8);
+  --card-border: rgba(255, 255, 255, 0.05);
+  --border-color: #334155;
+  
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  
+  --primary-color: #3b82f6;
+  --primary-color-hover: #60a5fa;
+  --accent-color: #a78bfa;
+  --accent-color-hover: #c084fc;
+  
+  --warning-color: #f59e0b;
+  --warning-color-hover: #fbbf24;
+  --success-color: #10b981;
+  --success-color-hover: #34d399;
+  --danger-color: #f87171;
+  --danger-color-hover: #fca5a5;
+  --secondary-color: #1e293b;
+  --secondary-color-hover: #334155;
+  
+  --slider-bg: #334155;
+  
+  /* Chessboard styling - Dark Mode (Sleek Slate/Purple Glow) */
+  --light-square-color: #cbd5e1;
+  --dark-square-color: #475569;
+  --board-border-color: #1e293b;
+  --queen-color: #8b5cf6; /* Glowing Violet Queen */
+  
+  /* Console styling */
+  --console-bg: #020617;
+  --console-text-default: #e2e8f0;
+
+  --card-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+}
+
+/* Glassmorphism Card Style */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 12px 48px 0 rgba(31, 38, 135, 0.12);
+}
+
+[data-theme="dark"] .card:hover {
+  box-shadow: 0 16px 48px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* Custom Scrollbar for Browser */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 5px;
+  border: 2px solid transparent;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-muted);
+}
